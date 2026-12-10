@@ -14,20 +14,52 @@ public class LoginPage : BasePage
     private readonly By _loginButton =
         By.Id("login-button");
 
+    private readonly By _errorMessage =
+        By.CssSelector("[data-test='error']");
+
     public LoginPage(IWebDriver driver) : base(driver)
     {
+    }
+
+    public void EnterUsername(string username)
+    {
+        var element = Wait.WaitForVisible(_username);
+        element.Clear();
+        element.SendKeys(username);
+    }
+
+    public void EnterPassword(string password)
+    {
+        var element = Wait.WaitForVisible(_password);
+        element.Clear();
+        element.SendKeys(password);
+    }
+
+    public void ClickLogin()
+    {
+        Wait.WaitForClickable(_loginButton).Click();
+    }
+
+    public void SubmitCredentials(
+        string username,
+        string password)
+    {
+        EnterUsername(username);
+        EnterPassword(password);
+        ClickLogin();
     }
 
     public InventoryPage Login(
         string username,
         string password)
     {
-        Wait.WaitForVisible(_username).SendKeys(username);
-
-        Wait.WaitForVisible(_password).SendKeys(password);
-
-        Wait.WaitForClickable(_loginButton).Click();
+        SubmitCredentials(username, password);
 
         return new InventoryPage(Driver);
+    }
+
+    public string GetErrorMessage()
+    {
+        return Wait.WaitForVisible(_errorMessage).Text;
     }
 }
