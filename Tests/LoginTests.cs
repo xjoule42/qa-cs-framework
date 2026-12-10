@@ -26,4 +26,26 @@ public class LoginTests : BaseTest
 
         Assert.That(actualTitle, Is.EqualTo("Products"));
     }
+
+    [Test]
+    public void Login_WithInvalidPassword_ShouldDisplayError()
+    {
+        Driver.Navigate().GoToUrl(BaseUrl);
+
+        LoginPage loginPage = new LoginPage(Driver);
+
+        loginPage.SubmitCredentials(
+            "standard_user",
+            "wrong_password"
+        );
+
+        string actualError = loginPage.GetErrorMessage();
+
+        Assert.That(
+            actualError,
+            Does.Contain(
+                "Username and password do not match"
+            )
+        );
+    }
 }
