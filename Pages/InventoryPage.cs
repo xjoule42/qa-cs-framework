@@ -67,4 +67,25 @@ public class InventoryPage : BasePage
         item.FindElement(_name).Click();
         return new ProductDetailsPage(Driver);
     }
+
+    public void AddProduct(string name)
+    {
+        Wait.WaitForVisible(_items);
+        var item = Driver.FindElements(_items)
+            .Single(product => product.FindElement(_name).Text == name);
+        item.FindElement(By.CssSelector("button[data-test^='add-to-cart-']")).Click();
+    }
+
+    public int GetCartCount()
+    {
+        Wait.WaitForVisible(By.ClassName("shopping_cart_link"));
+        var badges = Driver.FindElements(By.ClassName("shopping_cart_badge"));
+        return badges.Count == 0 ? 0 : int.Parse(badges.Single().Text);
+    }
+
+    public CartPage OpenCart()
+    {
+        Wait.WaitForClickable(By.ClassName("shopping_cart_link")).Click();
+        return new CartPage(Driver);
+    }
 }
