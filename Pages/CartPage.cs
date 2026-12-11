@@ -42,4 +42,10 @@ public class CartPage : BasePage
         Wait.WaitForClickable(By.Id("continue-shopping")).Click();
         return new InventoryPage(Driver);
     }
+
+    public CheckoutInformationPage Checkout()
+    {
+        Wait.WaitForClickable(By.Id("checkout")).Click();
+        return new CheckoutInformationPage(Driver);
+    }
 }
