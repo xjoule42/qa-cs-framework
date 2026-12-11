@@ -20,4 +20,15 @@ public class ProductDetailsPage : BasePage
             Wait.WaitForVisible(_description).Text,
             PriceHelper.Parse(Wait.WaitForVisible(_price).Text));
     }
+
+    public void AddProduct()
+    {
+        Wait.WaitForClickable(By.CssSelector("button[data-test='add-to-cart'], button[data-test^='add-to-cart-']")).Click();
+    }
+
+    public InventoryPage BackToProducts()
+    {
+        Wait.WaitForClickable(By.Id("back-to-products")).Click();
+        return new InventoryPage(Driver);
+    }
 }
