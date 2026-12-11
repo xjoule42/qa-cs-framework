@@ -53,4 +53,31 @@ public class LoginTests : BaseTest
         Assert.That(loginPage.GetErrorMessage(), Does.Contain(expectedError));
         Assert.That(Driver.Url, Is.EqualTo(BaseUrl));
     }
+
+    [Test]
+    [Category("Regression")]
+    public void Logout_ShouldReturnToLoginAndBlockInventory()
+    {
+        Driver.Navigate().GoToUrl(BaseUrl);
+        var login = new LoginPage(Driver)
+            .Login("standard_user", "secret_sauce").Logout();
+
+        Assert.That(login.IsLoginFormVisible(), Is.True);
+        Assert.That(Driver.Url, Is.EqualTo(BaseUrl));
+
+        Driver.Navigate().GoToUrl(BaseUrl + "inventory.html");
+        Assert.That(login.GetErrorMessage(), Does.Contain("You can only access"));
+        Assert.That(Driver.Url, Is.EqualTo(BaseUrl));
+    }
+
+    [Test]
+    [Category("Regression")]
+    public void Inventory_WithoutAuthentication_ShouldRedirectToLogin()
+    {
+        Driver.Navigate().GoToUrl(BaseUrl + "inventory.html");
+        var login = new LoginPage(Driver);
+        Assert.That(login.GetErrorMessage(), Does.Contain("You can only access"));
+        Assert.That(login.IsLoginFormVisible(), Is.True);
+        Assert.That(Driver.Url, Is.EqualTo(BaseUrl));
+    }
 }
