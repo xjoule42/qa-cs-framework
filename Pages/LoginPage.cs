@@ -62,4 +62,9 @@ public class LoginPage : BasePage
     {
         return Wait.WaitForVisible(_errorMessage).Text;
     }
+
+    public bool IsLoginFormVisible() =>
+        Wait.WaitForVisible(_username).Displayed &&
+        Wait.WaitForVisible(_password).Displayed &&
+        Wait.WaitForVisible(_loginButton).Displayed;
 }

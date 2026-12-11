@@ -88,4 +88,11 @@ public class InventoryPage : BasePage
         Wait.WaitForClickable(By.ClassName("shopping_cart_link")).Click();
         return new CartPage(Driver);
     }
+
+    public LoginPage Logout()
+    {
+        Wait.WaitForClickable(By.Id("react-burger-menu-btn")).Click();
+        Wait.WaitForClickable(By.Id("logout_sidebar_link")).Click();
+        return new LoginPage(Driver);
+    }
 }
