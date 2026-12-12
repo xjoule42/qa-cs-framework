@@ -19,6 +19,7 @@ qa-cs-framework/
 ├── Tests/
 ├── TestData/
 ├── Utilities/
+├── Drivers/
 ├── Configuration/
 ├── appsettings.json
 └── qa-cs-framework.csproj
@@ -31,7 +32,7 @@ qa-cs-framework/
 Before running the project, make sure you have installed:
 
 - .NET SDK
-- Firefox (Chrome and Edge support is planned)
+- At least one supported browser: Firefox, Chrome or Microsoft Edge
 - Selenium WebDriver dependencies
 
 ## 🚀 Getting Started
@@ -75,7 +76,6 @@ dotnet test
 
 ## 📌 Future Improvements
 
-- Implement Page Object Model (POM).
 - Integrate test reporting.
 - Add logging capabilities.
 - Configure CI/CD with GitHub Actions.
@@ -105,7 +105,7 @@ QA Automation Engineer
 | Password | QA_PASSWORD | secret_sauce |
 | TaxRate | QA_TAX_RATE | 0.08 |
 
-Only Firefox is supported currently. Headless mode uses a 1920x1080 window. Boolean overrides accept true or false; use a decimal point for tax rates. Invalid settings fail during initialization. The credentials in JSON are public Sauce Demo fixtures; never commit real credentials. Use environment variables for private credentials. Alternate environments must provide compatible routes, products, users (including the locked user), error messages and tax behavior. Negative login fixtures assume the configured credentials differ from the intentionally invalid values.
+Firefox, Chrome and Microsoft Edge are supported. Firefox remains the default. Headless mode uses a 1920x1080 window. Boolean overrides accept true or false; use a decimal point for tax rates. Invalid settings fail during initialization. The credentials in JSON are public Sauce Demo fixtures; never commit real credentials. Use environment variables for private credentials. Alternate environments must provide compatible routes, products, users (including the locked user), error messages and tax behavior. Negative login fixtures assume the configured credentials differ from the intentionally invalid values.
 
 ### Headless smoke tests (PowerShell)
 
@@ -120,3 +120,26 @@ Remove-Item Env:QA_HEADLESS
 ```bash
 QA_HEADLESS=true dotnet test --filter "TestCategory=Smoke"
 ```
+
+## Cross-browser execution
+
+`Drivers/WebDriverFactory.cs` creates the selected browser using Selenium WebDriver. Selenium Manager can resolve compatible drivers when needed; install the selected browser and allow driver downloads or provide compatible drivers on PATH. No additional NuGet packages are required.
+
+PowerShell:
+
+```powershell
+$env:QA_BROWSER = "chrome"
+dotnet test --filter "TestCategory=Smoke"
+$env:QA_BROWSER = "edge"
+dotnet test --filter "TestCategory=Smoke"
+Remove-Item Env:QA_BROWSER
+```
+
+Bash:
+
+```bash
+QA_BROWSER=chrome dotnet test --filter 'TestCategory=Smoke'
+QA_BROWSER=edge QA_HEADLESS=true dotnet test --filter 'TestCategory=Smoke'
+```
+
+Run the full suite once per browser by omitting the filter. Each test process selects one browser; simultaneous cross-browser execution is not implemented yet.
