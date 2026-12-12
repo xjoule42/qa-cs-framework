@@ -14,8 +14,8 @@ public class CartTests : BaseTest
     [SetUp]
     public void OpenInventory()
     {
-        Driver.Navigate().GoToUrl("https://www.saucedemo.com/");
-        _inventory = new LoginPage(Driver).Login("standard_user", "secret_sauce");
+        Driver.Navigate().GoToUrl(BaseUrl);
+        _inventory = new LoginPage(Driver).Login(Settings.Username, Settings.Password);
     }
 
     [Test]

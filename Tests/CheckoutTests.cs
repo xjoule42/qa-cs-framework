@@ -7,14 +7,13 @@ namespace QaCsFramework.Tests;
 [Category("Regression")]
 public class CheckoutTests : BaseTest
 {
-    private const decimal TaxRate = 0.08m;
     private CartPage _cart = null!;
 
     [SetUp]
     public void PrepareCart()
     {
-        Driver.Navigate().GoToUrl("https://www.saucedemo.com/");
-        var inventory = new LoginPage(Driver).Login("standard_user", "secret_sauce");
+        Driver.Navigate().GoToUrl(BaseUrl);
+        var inventory = new LoginPage(Driver).Login(Settings.Username, Settings.Password);
         inventory.AddProduct("Sauce Labs Backpack");
         inventory.AddProduct("Sauce Labs Bike Light");
         _cart = inventory.OpenCart();
@@ -64,7 +63,7 @@ public class CheckoutTests : BaseTest
     {
         var products = _cart.GetProducts();
         Assert.That(products.Count, Is.EqualTo(2));
-        decimal expectedTax = Math.Round(products.Sum(p => p.Price) * TaxRate,
+        decimal expectedTax = Math.Round(products.Sum(p => p.Price) * Settings.TaxRate,
             2, MidpointRounding.AwayFromZero);
         Assert.That(OpenOverview().GetTax(), Is.EqualTo(expectedTax));
     }
@@ -75,7 +74,7 @@ public class CheckoutTests : BaseTest
         var products = _cart.GetProducts();
         Assert.That(products.Count, Is.EqualTo(2));
         decimal subtotal = products.Sum(p => p.Price);
-        decimal tax = Math.Round(subtotal * TaxRate, 2, MidpointRounding.AwayFromZero);
+        decimal tax = Math.Round(subtotal * Settings.TaxRate, 2, MidpointRounding.AwayFromZero);
         var overview = OpenOverview();
         Assert.That(overview.GetTotal(), Is.EqualTo(subtotal + tax));
         Assert.That(overview.GetTotal(), Is.EqualTo(overview.GetSubtotal() + overview.GetTax()));
