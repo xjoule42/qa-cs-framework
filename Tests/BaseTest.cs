@@ -1,6 +1,6 @@
 using NUnit.Framework;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Firefox;
+using QaCsFramework.Drivers;
 using QaCsFramework.Configuration;
 
 namespace QaCsFramework.Tests;
@@ -14,16 +14,7 @@ public abstract class BaseTest
     [SetUp]
     public void SetUp()
     {
-        var options = new FirefoxOptions();
-        if (Settings.Headless)
-            options.AddArgument("-headless");
-
-        Driver = new FirefoxDriver(options);
-
-        if (Settings.Headless)
-            Driver.Manage().Window.Size = new System.Drawing.Size(1920, 1080);
-        else
-            Driver.Manage().Window.Maximize();
+        Driver = WebDriverFactory.Create(Settings);
     }
 
     [TearDown]
