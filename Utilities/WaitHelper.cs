@@ -1,6 +1,7 @@
 
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
+using QaCsFramework.Configuration;
 
 namespace QaCsFramework.Utilities;
 
@@ -9,12 +10,12 @@ public class WaitHelper
     private readonly IWebDriver _driver;
     private readonly WebDriverWait _wait;
 
-    public WaitHelper(IWebDriver driver, int timeout = 10)
+    public WaitHelper(IWebDriver driver, int? timeout = null)
     {
         _driver = driver;
         _wait = new WebDriverWait(
             driver,
-            TimeSpan.FromSeconds(timeout)
+            TimeSpan.FromSeconds(timeout ?? TestSettings.Current.WaitSeconds)
         );
     }
 
