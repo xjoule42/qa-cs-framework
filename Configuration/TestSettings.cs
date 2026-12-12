@@ -37,8 +37,8 @@ public sealed record TestSettings
             (uri.Scheme != "https" && uri.Scheme != "http") ||
             !string.IsNullOrEmpty(uri.Query) || !string.IsNullOrEmpty(uri.Fragment))
             throw new InvalidOperationException("QA_BASE_URL must be an absolute HTTP(S) URL without query or fragment.");
-        if (settings.Browser != "firefox")
-            throw new InvalidOperationException("Only Firefox is supported in this sprint.");
+        if (settings.Browser is not ("firefox" or "chrome" or "edge"))
+            throw new InvalidOperationException("QA_BROWSER must be firefox, chrome or edge.");
         if (settings.WaitSeconds <= 0 || settings.TaxRate < 0 || settings.TaxRate > 1 ||
             string.IsNullOrWhiteSpace(settings.Username) || string.IsNullOrWhiteSpace(settings.Password))
             throw new InvalidOperationException("Invalid wait, tax rate or demo credentials.");
