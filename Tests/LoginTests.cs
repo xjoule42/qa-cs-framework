@@ -6,9 +6,6 @@ namespace QaCsFramework.Tests;
 [TestFixture]
 public class LoginTests : BaseTest
 {
-    private const string BaseUrl =
-        "https://www.saucedemo.com/";
-
     [Test]
     [Category("Smoke")]
     public void Login_WithValidCredentials_ShouldDisplayProducts()
@@ -18,8 +15,8 @@ public class LoginTests : BaseTest
         LoginPage loginPage = new LoginPage(Driver);
 
         InventoryPage inventoryPage = loginPage.Login(
-            "standard_user",
-            "secret_sauce"
+            Settings.Username,
+            Settings.Password
         );
 
         string actualTitle = inventoryPage.GetPageTitle();
@@ -48,7 +45,9 @@ public class LoginTests : BaseTest
         Driver.Navigate().GoToUrl(BaseUrl);
 
         LoginPage loginPage = new LoginPage(Driver);
-        loginPage.SubmitCredentials(username, password);
+        loginPage.SubmitCredentials(
+            username == "standard_user" ? Settings.Username : username,
+            password == "secret_sauce" ? Settings.Password : password);
 
         Assert.That(loginPage.GetErrorMessage(), Does.Contain(expectedError));
         Assert.That(Driver.Url, Is.EqualTo(BaseUrl));
@@ -60,7 +59,7 @@ public class LoginTests : BaseTest
     {
         Driver.Navigate().GoToUrl(BaseUrl);
         var login = new LoginPage(Driver)
-            .Login("standard_user", "secret_sauce").Logout();
+            .Login(Settings.Username, Settings.Password).Logout();
 
         Assert.That(login.IsLoginFormVisible(), Is.True);
         Assert.That(Driver.Url, Is.EqualTo(BaseUrl));

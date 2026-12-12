@@ -15,8 +15,8 @@ public class EndToEndTests : BaseTest
     [SetUp]
     public void Login()
     {
-        Driver.Navigate().GoToUrl("https://www.saucedemo.com/");
-        _inventory = new LoginPage(Driver).Login("standard_user", "secret_sauce");
+        Driver.Navigate().GoToUrl(BaseUrl);
+        _inventory = new LoginPage(Driver).Login(Settings.Username, Settings.Password);
     }
 
     private CheckoutCompletePage Purchase(CartPage cart, IReadOnlyList<InventoryProduct> expected)
@@ -26,7 +26,7 @@ public class EndToEndTests : BaseTest
         var overview = cart.Checkout().Continue("Test", "Buyer", "87000");
         Assert.That(overview.GetProducts(), Is.EquivalentTo(expected));
         decimal subtotal = expected.Sum(p => p.Price);
-        decimal tax = Math.Round(subtotal * 0.08m, 2, MidpointRounding.AwayFromZero);
+        decimal tax = Math.Round(subtotal * Settings.TaxRate, 2, MidpointRounding.AwayFromZero);
         Assert.That(overview.GetSubtotal(), Is.EqualTo(subtotal));
         Assert.That(overview.GetTax(), Is.EqualTo(tax));
         Assert.That(overview.GetTotal(), Is.EqualTo(subtotal + tax));
